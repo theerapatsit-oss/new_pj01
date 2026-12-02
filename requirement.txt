@@ -1,2 +1,2 @@
 duckdb
-dbt-duckdb
+dbt-duckdb 
