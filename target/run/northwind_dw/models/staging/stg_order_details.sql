@@ -14,6 +14,4 @@
     purchase_order_id,
     inventory_id
 from "northwind"."raw"."order_details"
-order by order_detail_id
-limit 9
   );
