@@ -68,5 +68,5 @@ join "northwind"."main_warehouse"."dim_employee" as de
     on o.employee_id = de.employee_id
 join "northwind"."main_warehouse"."dim_product" as dp
     on od.product_id = dp.product_id
-join "northwind"."main_warehouse"."dim_shipper" as ds
+left join "northwind"."main_warehouse"."dim_shipper" as ds
     on o.shipper_id = ds.shipper_id

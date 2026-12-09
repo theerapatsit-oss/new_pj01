@@ -1,22 +1,10 @@
-WITH order_details AS (
-    SELECT source_system, order_id
-    FROM main_staging.stg_order_details
-
-    UNION ALL
-
-    SELECT 'legacy' AS source_system, order_id
-    FROM main_staging.stg_legacy_order_details
-),
-orders AS (
-    SELECT source_system, order_id
-    FROM main_staging.stg_orders
-
-    UNION ALL
-
-    SELECT source_system, order_id
-    FROM main_staging.stg_legacy_orders
-)
-SELECT COUNT(*) AS n
-FROM order_details od
-JOIN orders o
-    ON od.order_id = o.order_id;
+select
+    c.company,
+    c.city,
+    count(distinct (f.source_system, f.order_id)) as orders,
+    round(sum(f.net_amount), 2) as revenue
+from main_warehouse.fact_sales f
+join main_warehouse.dim_customer c using (customer_key)
+group by c.customer_key, c.company, c.city
+order by revenue desc
+limit 5;

@@ -68,5 +68,5 @@ join {{ ref('dim_employee') }} as de
     on o.employee_id = de.employee_id
 join {{ ref('dim_product') }} as dp
     on od.product_id = dp.product_id
-join {{ ref('dim_shipper') }} as ds
+left join {{ ref('dim_shipper') }} as ds
     on o.shipper_id = ds.shipper_id
