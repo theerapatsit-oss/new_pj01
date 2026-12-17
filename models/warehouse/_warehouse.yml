@@ -15,3 +15,29 @@ models:
       data_tests: [unique, not_null]
     - name: employee_id
       data_tests: [unique, not_null]
+
+  - name: dim_shipper
+    columns:
+    - name: shipper_key
+      data_tests: [unique, not_null]
+    - name: shipper_id
+      data_tests: [unique, not_null]
+
+  - name: fact_sales
+    columns:
+    - name: order_date_key
+      data_tests: [not_null]
+    - name: customer_key
+      data_tests: [not_null]
+    - name: employee_key
+      data_tests: [not_null]
+    - name: product_key
+      data_tests: [not_null]
+    - name: shipper_key
+      data_tests: [not_null]
+    - name: source_system
+      data_tests:
+        - not_null
+        - accepted_values:
+            arguments:
+              values: ['current', 'legacy']
