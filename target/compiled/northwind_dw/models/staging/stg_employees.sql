@@ -9,7 +9,10 @@ select
     home_phone,
     mobile_phone,
     fax_number,
-    addre
+    address,
+    city,
+    state_province,
+    zip_postal_code,
     country_region,
     web_page,
     notes,

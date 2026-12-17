@@ -1,14 +1,13 @@
 select
-    'lagacy' as order_detail_id
-    id as order_detail_id                                     
-    order_id,                                        
-    product_id,                                      
-    quantity,                                        
-    unit_price,                                  
-    discount ,                                       
-    status_id,                                       
-    date_allocated,
-    date_allocated as date,                        
-    purchase_order_id,                               
-    inventory_id,  
-from {{ source('raw', 'order_details') }}
+    'legacy' as source_system,
+    id as order_detail_id,
+    order_id,
+    product_id,
+    quantity,
+    unit_price,
+    cast(discount as decimal(10, 4)) as discount,
+    status_id,
+    try_cast(nullif(date_allocated, '') as date) as date_allocated,
+    try_cast(nullif(purchase_order_id, '') as bigint) as purchase_order_id,
+    try_cast(nullif(inventory_id, '') as bigint) as inventory_id
+from {{ source('raw', 'legacy_order_details') }}

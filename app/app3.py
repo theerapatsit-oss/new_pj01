@@ -4,6 +4,12 @@ import duckdb
 import pandas as pd
 import streamlit as st
 
+st.markdown(
+    '<h1>Hello World! This is my first streamlit app (<span style="color: red;">theerapat 683020576-9</span>)</h1>',
+    unsafe_allow_html=True,
+)
+
+
 st.set_page_config(page_title="คลังข้อมูล Northwind", layout="wide")
 
 DB_PATH = Path(__file__).resolve().parents[1] / "northwind.duckdb"

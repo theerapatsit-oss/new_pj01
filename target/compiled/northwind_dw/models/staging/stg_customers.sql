@@ -18,5 +18,3 @@ select distinct
     notes,
     attachments
 from "northwind"."raw"."customer"
-order by customer_id
-limit 6
